@@ -1,0 +1,889 @@
+{
+  "info": {
+    "_postman_id": "54d30a00-eda5-464b-89df-aabaf14e9d96",
+    "name": "API Trello",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58224062",
+    "_collection_link": "https://go.postman.co/collection/58224062-54d30a00-eda5-464b-89df-aabaf14e9d96?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Crear Cards",
+      "item": [
+        {
+          "name": "Precondicion: Validar Lista Backlog",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Precondicion: Lista Backlog deberia estar disponible\",()=>{\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const body =pm.response.json()\r",
+                  "pm.test(\"Precondicion: Lista deberia tener el nombre BACKLOG\", ()=>{\r",
+                  "    pm.expect(body.name).to.include(\"BACKLOG\")\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{GETlist}}/:id?key={{key}}&token={{token}}",
+              "host": [
+                "{{GETlist}}"
+              ],
+              "path": [
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{ListA}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Precondicion: Validar Lista In Progress",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Precondicion: Lista In Progress deberia estar disponible\",()=>{\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const body =pm.response.json()\r",
+                  "pm.test(\"Precondicion: Lista deberia tener el nombre IN PROGRESS\", ()=>{\r",
+                  "    pm.expect(body.name).to.include(\"IN PROGRESS\")\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{GETlist}}/:id?key={{key}}&token={{token}}",
+              "host": [
+                "{{GETlist}}"
+              ],
+              "path": [
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{ListB}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Precondicion: Validar Lista Done",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Precondicion: Lista Done deberia estar disponible\",()=>{\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const body =pm.response.json()\r",
+                  "pm.test(\"Precondicion: Lista deberia tener el nombre DONE\", ()=>{\r",
+                  "    pm.expect(body.name).to.include(\"DONE\")\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{GETlist}}/:id?key={{key}}&token={{token}}",
+              "host": [
+                "{{GETlist}}"
+              ],
+              "path": [
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{ListC}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar crear Card A en Lista Backlog",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const randomName = pm.variables.replaceIn(\"{{$randomFullName}}\")\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"CardrandomName\", randomName)\r",
+                  "\r",
+                  "\r",
+                  "//pm.variables.get(\"$randomFullName\")//\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json()\r",
+                  "const cardrandomName = pm.collectionVariables.get(\"CardrandomName\")\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"ID_Card_A\", body.id)\r",
+                  "\r",
+                  "pm.test(\"Validar Card creada en la lista Backlog\", () =>\r",
+                  "    pm.response.to.have.status(200) \r",
+                  ");\r",
+                  "pm.test(\"Validar que el nombre de la Card sea igual al valor ingresado previamente\", () =>\r",
+                  "    pm.expect(body.name).to.eql(cardrandomName) \r",
+                  ");\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{POSTcard}}?idList={{ListA}}&name={{CardrandomName}}&key={{key}}&token={{token}}",
+              "host": [
+                "{{POSTcard}}"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{ListA}}"
+                },
+                {
+                  "key": "name",
+                  "value": "{{CardrandomName}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar crear Card  B en Lista Backlog",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const randomName = pm.variables.replaceIn(\"{{$randomFullName}}\")\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"CardrandomName\", randomName)\r",
+                  "\r",
+                  "\r",
+                  "//pm.variables.get(\"$randomFullName\")//\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"ID_Card_B\", body.id)\r",
+                  "\r",
+                  "pm.test(\"Validar Card creada en la lista Backlog\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "    pm.expect(body.idList).to.eql(pm.collectionVariables.get(\"ListA\"));\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validar que el nombre de la Card sea igual al valor ingresado previamente\", () => {\r",
+                  "    pm.expect(body.name).to.eql(pm.collectionVariables.get(\"CardrandomName\"));\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{POSTcard}}?idList={{ListA}}&name={{CardrandomName}}&key={{key}}&token={{token}}",
+              "host": [
+                "{{POSTcard}}"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{ListA}}"
+                },
+                {
+                  "key": "name",
+                  "value": "{{CardrandomName}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Modificar y mover Card",
+      "item": [
+        {
+          "name": "Validar modificar Card A",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const NewRandomName = pm.variables.replaceIn(\"{{$randomFirstName}}\")\r",
+                  "pm.collectionVariables.set(\"CardrandomName\", NewRandomName)\r",
+                  "\r",
+                  "const NewRandomDesc = pm.variables.replaceIn(\"{{$randomPhrase}}\")\r",
+                  "pm.collectionVariables.set(\"CardRandomDesc\", NewRandomDesc)\r",
+                  "\r",
+                  "//pm.variables.get(\"$randomPhrase\")//"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json(); \r",
+                  "const NuevoNombreRandom = pm.collectionVariables.get(\"CardrandomName\");\r",
+                  "const NuevaDescRandom = pm.collectionVariables.get(\"CardRandomDesc\");\r",
+                  "\r",
+                  "pm.test(\"Validar nombre de la Card actualizado\", () =>\r",
+                  "    pm.expect(body.name).to.eql(NuevoNombreRandom) \r",
+                  ");\r",
+                  "pm.test(\"Validar descripcion de la Card modificada\", () =>\r",
+                  "    pm.expect(body.desc).to.eql(NuevaDescRandom) \r",
+                  ");\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{PUTcard}}/:id?&key={{key}}&token={{token}}&name={{CardrandomName}}&desc={{CardRandomDesc}}",
+              "host": [
+                "{{PUTcard}}"
+              ],
+              "path": [
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": null,
+                  "value": null
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "name",
+                  "value": "{{CardrandomName}}"
+                },
+                {
+                  "key": "desc",
+                  "value": "{{CardRandomDesc}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{ID_Card_A}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar mover Card A a IN PROGRESS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json()\r",
+                  "const inprogresslist = pm.collectionVariables.get(\"ListB\")\r",
+                  "\r",
+                  "pm.test(\"Card deberia estar ahora en la lista IN PROGRESS\", ()=> \r",
+                  "    pm.expect(body.idList).to.eql(inprogresslist)\r",
+                  ");\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{PUTcard}}/:id?idList={{ListB}}&key={{key}}&token={{token}}",
+              "host": [
+                "{{PUTcard}}"
+              ],
+              "path": [
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{ListB}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{ID_Card_A}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar mover Card A a DONE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json()\r",
+                  "const donelist = pm.collectionVariables.get(\"ListC\")\r",
+                  "\r",
+                  "pm.test(\"Card deberia estar ahora en la lista DONE\", ()=> \r",
+                  "    pm.expect(body.idList).to.eql(donelist)\r",
+                  ");\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{PUTcard}}/:id?idList={{ListC}}&key={{key}}&token={{token}}",
+              "host": [
+                "{{PUTcard}}"
+              ],
+              "path": [
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "idList",
+                  "value": "{{ListC}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{ID_Card_A}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Remover Card",
+      "item": [
+        {
+          "name": "Precondicion: Card B no debe estar archivada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json()\r",
+                  "\r",
+                  "pm.test(\"Card NO deberia estar archivada\", ()=>\r",
+                  "    pm.expect(body.closed).to.be.false\r",
+                  ");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{GETcard}}/:id?key={{key}}&token={{token}}",
+              "host": [
+                "{{GETcard}}"
+              ],
+              "path": [
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{ID_Card_B}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar archivar Card B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Card deberia estar archivada\",()=>\r",
+                  "    pm.expect(body.closed).to.be.true\r",
+                  ");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{PUTcard}}/:id?key={{key}}&token={{token}}&closed=true",
+              "host": [
+                "{{PUTcard}}"
+              ],
+              "path": [
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "closed",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{ID_Card_B}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar dejar de archivar Card B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Card deberia estar archivada\",()=>\r",
+                  "    pm.expect(body.closed).to.be.false\r",
+                  ");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{PUTcard}}/:id?key={{key}}&token={{token}}&closed=false",
+              "host": [
+                "{{PUTcard}}"
+              ],
+              "path": [
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "closed",
+                  "value": "false"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{ID_Card_B}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar eliminar Card B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Card deberia estar archivada\", ()=>\r",
+                  "    pm.response.to.have.status(200)\r",
+                  ");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{DELETEcard}}/:id?key={{key}}&token={{token}}",
+              "host": [
+                "{{DELETEcard}}"
+              ],
+              "path": [
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{ID_Card_B}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar Card B no deberia existir",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Card deberia estar archivada\", ()=>\r",
+                  "    pm.response.to.have.status(404)\r",
+                  ");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{GETcard}}/:ID?key={{key}}&token={{token}}",
+              "host": [
+                "{{GETcard}}"
+              ],
+              "path": [
+                ":ID"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "ID",
+                  "value": "{{ID_Card_B}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "value": ""
+    },
+    {
+      "key": "GETlist",
+      "value": ""
+    },
+    {
+      "key": "POSTcard",
+      "value": ""
+    },
+    {
+      "key": "GETcard",
+      "value": ""
+    },
+    {
+      "key": "PUTcard",
+      "value": ""
+    },
+    {
+      "key": "DELETEcard",
+      "value": ""
+    },
+    {
+      "key": "CardName",
+      "value": ""
+    },
+    {
+      "key": "CardDesc",
+      "value": ""
+    },
+    {
+      "key": "ListA",
+      "value": ""
+    },
+    {
+      "key": "ListB",
+      "value": ""
+    },
+    {
+      "key": "ListC",
+      "value": ""
+    },
+    {
+      "key": "key",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "CardrandomName",
+      "value": ""
+    },
+    {
+      "key": "CardRandomDesc",
+      "value": ""
+    },
+    {
+      "key": "ID_Card_A",
+      "value": ""
+    },
+    {
+      "key": "ID_Card_B",
+      "value": ""
+    }
+  ]
+}
